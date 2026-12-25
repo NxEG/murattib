@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>مُرتِّب — رتّب شغلك على النهاردة وبكرة والأسبوع</title>
+<meta name="description" content="اكتب مهامك كل واحدة في سطر، وحطّ التاريخ اللي جنبها، والتطبيق يرتّبها على متأخر والنهاردة وبكرة والأسبوع، ويقولك ليه كل مهمة في مكانها. بدون إنترنت وبدون حساب.">
+<link rel="canonical" href="https://nxeg.github.io/murattib/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=45655f40">
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand">مُرتِّب</h1>
+  <button id="theme" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <label class="lbl" for="input">شغلك — كل مهمة في سطر</label>
+    <textarea id="input" rows="7" spellcheck="false" placeholder="مكالمة مع المهندس ! ٢٥ ديسمبر&#10;أروح المعرض ٢٦ ديسمبر&#10;أراجع العقد"></textarea>
+    <p class="hint" id="hint">حطّ `!` في أول السطر للمهم، وحطّ التاريخ في آخره.</p>
+    <p id="err" class="err" role="alert" hidden></p>
+    <div class="actions">
+      <button id="go" class="btn btn-primary" type="button">رتّب</button>
+      <button id="clearDone" class="btn" type="button">شيل المنجَز</button>
+    </div>
+  </section>
+
+  <details class="card rules">
+    <summary>القواعد اللي بيشتغل بيها (مفيش تخمين)</summary>
+    <ul>
+      <li>كل سطر = مهمة واحدة.</li>
+      <li><strong>التاريخ في آخر السطر</strong> بأي شكل من دول: <span class="mono">٢٥ ديسمبر</span> · <span class="mono">٢٥ ديسمبر ٢٠٢٦</span> · <span class="mono">٢٥/١٢</span> · <span class="mono">٢٠٢٦-١٢-٢٥</span>.</li>
+      <li>لو مفيش سنة، بتتحسب السنة الحالية.</li>
+      <li><code>!</code> في أول السطر = مهم. المهم بيجي قبل غيره جوه نفس الخانة.</li>
+      <li>الخانة بتتحدد بالفارق بين التاريخ والنهاردة: <strong>متأخر</strong> (قبل النهاردة) · <strong>النهاردة</strong> · <strong>بكرة</strong> · <strong>الأسبوع</strong> (من ٢ لـ٧ أيام) · <strong>بعد الأسبوع</strong> · <strong>من غير تاريخ</strong>.</li>
+      <li>جوه كل خانة: المهم الأول، وبعده الأقرب تاريخًا، وبعده ترتيب الكتابة.</li>
+    </ul>
+  </details>
+
+  <div id="out"></div>
+  <p class="empty" id="empty">لسه مفيش حاجة مرتّبة — اكتب فوق واضغط «رتّب».</p>
+</main>
+
+<footer class="foot">
+  <a href="privacy.html">الخصوصية</a> · يعمل بدون إنترنت · <span>النسخة ١</span>
+</footer>
+
+<script src="app.js?v=ca0e900e"></script>
+</body>
+</html>
